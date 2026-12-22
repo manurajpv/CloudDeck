@@ -23,10 +23,6 @@ export function defaultDedicatedAccount(
   return `dashboard-${capability}@${projectId}.iam.gserviceaccount.com`;
 }
 
-export function defaultImpersonatorAccount(projectId: string): string {
-  return `clouddeck-runtime@${projectId}.iam.gserviceaccount.com`;
-}
-
 export function normalizeCapabilityConnection(
   connection: Partial<CapabilityConnection> | undefined,
   projectId: string,

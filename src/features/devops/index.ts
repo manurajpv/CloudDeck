@@ -3,7 +3,6 @@ export {
   ENVIRONMENT_CAPABILITY_LABELS,
   capabilityIdentityDraft,
   formatCapabilityIdentity,
-  normalizeEnvironmentIdentities,
 } from './capability-identity';
 export { ENVIRONMENT_CAPABILITIES } from './types';
 export {

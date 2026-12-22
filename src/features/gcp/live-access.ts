@@ -24,24 +24,6 @@ export class GcpRequestError extends Error {
   }
 }
 
-export function connectionFromSearchParams(
-  params: URLSearchParams,
-): CapabilityConnection {
-  const mode =
-    params.get('mode') === 'impersonate' ? 'impersonate' : 'dedicated';
-  const serviceAccount = params.get('serviceAccount')?.trim() ?? '';
-  if (!serviceAccount) {
-    throw new GcpRequestError('serviceAccount is required', 400);
-  }
-  return {
-    mode,
-    serviceAccount,
-    impersonatorServiceAccount:
-      params.get('impersonatorServiceAccount')?.trim() || undefined,
-    status: 'unverified',
-  };
-}
-
 export function gcpErrorResponse(error: unknown): NextResponse {
   if (error instanceof GcpRequestError) {
     return NextResponse.json(

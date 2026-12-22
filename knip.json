@@ -21,6 +21,20 @@
     "e2e/**/*.{ts,tsx}"
   ],
   "ignore": ["src/components/ui/**"],
-  "ignoreDependencies": ["tw-animate-css", "tailwindcss"],
+  "ignoreDependencies": [
+    "tw-animate-css",
+    "tailwindcss",
+    "@radix-ui/react-accordion",
+    "@radix-ui/react-collapsible",
+    "@radix-ui/react-navigation-menu",
+    "@radix-ui/react-popover",
+    "@radix-ui/react-progress",
+    "@radix-ui/react-tabs",
+    "@radix-ui/react-toggle",
+    "@radix-ui/react-toggle-group",
+    "embla-carousel-react",
+    "input-otp",
+    "react-day-picker"
+  ],
   "ignoreExportsUsedInFile": true
 }
