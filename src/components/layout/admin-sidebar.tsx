@@ -59,6 +59,62 @@ export function AdminSidebar() {
         permission: 'dashboard.view:admin',
       },
       {
+        id: 'admin-storage',
+        label: t('navigation.storage'),
+        href: '/storage',
+        icon: 'storage',
+        permission: 'storage.bucket.list',
+      },
+      {
+        id: 'admin-ip-whitelist',
+        label: t('navigation.ipWhitelist'),
+        href: '/ip-whitelist',
+        icon: 'ipWhitelist',
+        permission: 'ip-whitelist.view',
+      },
+      {
+        id: 'admin-kubernetes',
+        label: t('navigation.kubernetes'),
+        href: '/kubernetes',
+        icon: 'kubernetes',
+        permission: 'k8s.workload.view',
+      },
+      {
+        id: 'admin-access-requests',
+        label: t('navigation.accessRequests'),
+        href: '/access-requests',
+        icon: 'accessRequests',
+        permission: 'admin.access-request.review',
+      },
+      {
+        id: 'admin-users',
+        label: t('navigation.users'),
+        href: '/users',
+        icon: 'users',
+        permission: 'admin.user.manage',
+      },
+      {
+        id: 'admin-roles',
+        label: t('navigation.roles'),
+        href: '/roles',
+        icon: 'roles',
+        permission: 'admin.role.manage',
+      },
+      {
+        id: 'admin-environments',
+        label: t('navigation.environments'),
+        href: '/environments',
+        icon: 'environments',
+        permission: 'admin.environment.manage',
+      },
+      {
+        id: 'admin-audit',
+        label: t('navigation.audit'),
+        href: '/audit',
+        icon: 'audit',
+        permission: 'audit.read',
+      },
+      {
         id: 'admin-profile',
         label: t('navigation.profile'),
         href: '/profile',
@@ -85,6 +141,14 @@ export function AdminSidebar() {
   const mobileTitle = useMemo(() => {
     const segment = pathname.split('/').filter(Boolean).at(-1);
     if (!segment || segment === 'dashboard') return t('navigation.dashboard');
+    if (segment === 'storage') return t('navigation.storage');
+    if (segment === 'ip-whitelist') return t('navigation.ipWhitelist');
+    if (segment === 'kubernetes') return t('navigation.kubernetes');
+    if (segment === 'access-requests') return t('navigation.accessRequests');
+    if (segment === 'users') return t('navigation.users');
+    if (segment === 'roles') return t('navigation.roles');
+    if (segment === 'environments') return t('navigation.environments');
+    if (segment === 'audit') return t('navigation.audit');
     if (segment === 'profile') return t('navigation.profile');
     if (segment === 'settings') return settingsLabel;
     return segment.charAt(0).toUpperCase() + segment.slice(1);

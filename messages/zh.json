@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Next Elite",
+    "appName": "CloudDeck",
     "selectLanguage": "选择语言",
     "loading": "加载中...",
     "error": "错误",
@@ -29,16 +29,29 @@
     "system": "系统"
   },
   "navigation": {
-    "home": "首页",
-    "services": "服务",
-    "contact": "联系我们",
     "language": "语言",
     "dashboard": "仪表板",
+    "storage": "Storage",
+    "kubernetes": "Kubernetes",
+    "accessRequests": "Access Requests",
+    "users": "Users",
+    "roles": "Roles",
+    "environments": "Environments",
+    "audit": "Audit",
     "profile": "个人资料",
     "settings": "设置",
     "logout": "退出登录",
     "login": "登录",
-    "uiComponents": "UI 组件"
+    "ipWhitelist": "IP 白名单"
+  },
+  "devops": {
+    "environment": "Environment",
+    "project": "Project",
+    "resource": "Resource",
+    "status": "Status",
+    "qa": "QA",
+    "staging": "Staging",
+    "production": "Production"
   },
   "auth": {
     "login": {
@@ -76,20 +89,6 @@
       "email": "电子邮件",
       "submit": "发送重置链接",
       "submitted": "如果该邮箱存在账号，您将很快收到重置链接。"
-    }
-  },
-  "home": {
-    "features": {
-      "typeSafe": "类型安全的多语言引擎",
-      "localStorage": "跨会话的语言保留",
-      "rtl": "原生支持阿拉伯语 RTL",
-      "rbac": "高级角色访问控制 (RBAC)",
-      "seo": "程序化 SEO 和动态元数据",
-      "production": "针对生产优化的 SaaS 架构",
-      "stack": "Next.js 16、React 19、TypeScript 和 Tailwind v4",
-      "ui-experience": "完全可定制的 shadcn/ui 组件",
-      "testing": "Vitest + Playwright，含 renderWithProviders 辅助函数",
-      "tooling": "Oxlint + Oxfmt，配合 Lefthook 预提交钩子"
     }
   },
   "dashboard": {
@@ -136,31 +135,10 @@
     "language": "语言",
     "tools": "工具"
   },
-  "uiComponents": {
-    "title": "UI 组件",
-    "description": "浏览 50+ 个 shadcn/ui 基础组件和自定义组件的变体、尺寸和交互状态。",
-    "onThisPage": "本页目录",
-    "sections": {
-      "actions": "操作",
-      "actionsDesc": "按钮、开关和组合操作。",
-      "forms": "表单",
-      "formsDesc": "输入框、选择器和表单辅助组件。",
-      "feedback": "反馈",
-      "feedbackDesc": "警告、徽章、进度和加载状态。",
-      "dataDisplay": "数据展示",
-      "dataDisplayDesc": "卡片、表格、头像和视觉元素。",
-      "navigation": "导航",
-      "navigationDesc": "面包屑、标签页和菜单。",
-      "overlays": "浮层",
-      "overlaysDesc": "对话框、抽屉、弹出框和菜单。",
-      "layout": "布局",
-      "layoutDesc": "手风琴、轮播、日历和可折叠组件。"
-    }
-  },
   "errors": {
-    "404": "页面未找到",
     "401": "未授权",
     "403": "禁止访问",
+    "404": "页面未找到",
     "500": "内部服务器错误",
     "generic": "出错了，请稍后再试。",
     "unauthorizedDescription": "您没有权限访问此页面。",

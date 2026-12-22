@@ -14,8 +14,8 @@ const AuthLayout = async ({ children }: { children: ReactNode }) => {
       id="main-content"
       className="relative flex h-[96svh] bg-background/80 md:m-4"
     >
-      <section className="bg-blur-md relative hidden items-center justify-center rounded-xl border border-border/40 bg-primary/10 p-6 md:flex md:w-1/2 md:flex-col">
-        <div className="absolute h-full w-full">
+      <section className="bg-blur-md relative hidden items-center justify-center overflow-hidden rounded-xl border border-border/40 bg-primary/10 p-6 md:flex md:w-1/2 md:flex-col dark:bg-zinc-950">
+        <div className="absolute inset-0 opacity-40 dark:opacity-25">
           <AuthAnimation
             variant="square"
             pixelSize={5}
@@ -31,12 +31,21 @@ const AuthLayout = async ({ children }: { children: ReactNode }) => {
             edgeFade={0.05}
           />
         </div>
-        <AppBrand
-          size={44}
-          logoClassName="h-10 w-10"
-          nameClassName="text-3xl font-black"
-          className="relative z-10 flex max-w-md items-center justify-center gap-3"
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background/90 dark:from-zinc-950/40 dark:via-zinc-950/80 dark:to-zinc-950"
         />
+        <div className="relative z-10 flex max-w-md flex-col items-center gap-4 rounded-2xl border border-border/50 bg-background/90 px-8 py-7 text-center shadow-lg backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/90">
+          <AppBrand
+            size={44}
+            logoClassName="h-10 w-10"
+            nameClassName="text-3xl font-black text-foreground"
+            className="flex items-center justify-center gap-3 text-foreground"
+          />
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            A DevOps dashboard for developers and operators.
+          </p>
+        </div>
       </section>
 
       <section className="flex w-full flex-col p-4 pt-0 md:w-1/2 md:p-6 md:pt-0">

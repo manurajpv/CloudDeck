@@ -9,6 +9,9 @@ const webServerEnv = {
   SKIP_ENV_VALIDATION: 'true',
   BETTER_AUTH_SECRET: 'thisIsATestOnlySecretKeyOfAtLeast32Chars',
   BETTER_AUTH_URL: baseURL,
+  NEXT_PUBLIC_APP_URL: baseURL,
+  NEXT_PUBLIC_APP_ENV: 'demo',
+  NEXT_PUBLIC_DEMO_MODE: 'true',
 };
 
 export default defineConfig({

@@ -25,6 +25,15 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 import { useAuth } from '@/features/auth/hooks/auth-provider';
+import { hasPermission } from '@/features/auth/rbac/can';
+import type { AuthPermission } from '@/features/auth/rbac/permissions';
+import {
+  getAssignedPermissions,
+  stateWithEnvironments,
+  useDevOpsState,
+} from '@/features/devops';
+import { usesDatabaseEnvironments } from '@/features/devops/environment-client';
+import { useDatabaseEnvironments } from '@/features/devops/use-database-environments';
 import { Icon, type IconName } from '@/components/icons/app-icons';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -36,11 +45,22 @@ interface NavItem {
   label: string;
   href: string;
   icon: IconName;
+  permission?: AuthPermission;
 }
 
 export function UserSidebar() {
   const t = useTranslations();
   const { user, signOut } = useAuth();
+  const state = useDevOpsState();
+  const databaseEnvironments = usesDatabaseEnvironments();
+  const storedEnvironments = useDatabaseEnvironments(databaseEnvironments);
+  const permissionState = useMemo(
+    () =>
+      databaseEnvironments
+        ? stateWithEnvironments(state, storedEnvironments.environments)
+        : state,
+    [databaseEnvironments, state, storedEnvironments.environments],
+  );
   const pathname = usePathname();
   const { toggleSidebar, setOpenMobile } = useSidebar();
 
@@ -55,6 +75,33 @@ export function UserSidebar() {
         icon: 'dashboard',
       },
       {
+        id: 'storage',
+        label: t('navigation.storage'),
+        href: '/storage',
+        icon: 'storage',
+        permission: 'storage.bucket.list',
+      },
+      {
+        id: 'ip-whitelist',
+        label: t('navigation.ipWhitelist'),
+        href: '/ip-whitelist',
+        icon: 'ipWhitelist',
+        permission: 'ip-whitelist.view',
+      },
+      {
+        id: 'kubernetes',
+        label: t('navigation.kubernetes'),
+        href: '/kubernetes',
+        icon: 'kubernetes',
+        permission: 'k8s.workload.view',
+      },
+      {
+        id: 'access-requests',
+        label: t('navigation.accessRequests'),
+        href: '/access-requests',
+        icon: 'accessRequests',
+      },
+      {
         id: 'profile',
         label: t('navigation.profile'),
         href: '/profile',
@@ -64,6 +111,23 @@ export function UserSidebar() {
     [t],
   );
 
+  const assignedPermissions = useMemo(() => {
+    const devopsUser = state.users.find(
+      (candidate) => candidate.email === user?.email,
+    );
+    return devopsUser
+      ? getAssignedPermissions(permissionState, devopsUser.id)
+      : [];
+  }, [permissionState, user?.email]);
+
+  const filteredNav = useMemo(() => {
+    if (!user) return userNavItems;
+    return userNavItems.filter(
+      (item) =>
+        !item.permission || hasPermission(assignedPermissions, item.permission),
+    );
+  }, [assignedPermissions, user, userNavItems]);
+
   const settingsLabel = t.has('navigation.settings')
     ? t('navigation.settings')
     : 'Settings';
@@ -72,6 +136,10 @@ export function UserSidebar() {
   const mobileTitle = useMemo(() => {
     const segment = pathname.split('/').filter(Boolean).at(-1);
     if (!segment || segment === 'dashboard') return t('navigation.dashboard');
+    if (segment === 'storage') return t('navigation.storage');
+    if (segment === 'ip-whitelist') return t('navigation.ipWhitelist');
+    if (segment === 'kubernetes') return t('navigation.kubernetes');
+    if (segment === 'access-requests') return t('navigation.accessRequests');
     if (segment === 'profile') return t('navigation.profile');
     if (segment === 'settings') return settingsLabel;
     return segment.charAt(0).toUpperCase() + segment.slice(1);
@@ -91,7 +159,7 @@ export function UserSidebar() {
 
       <SidebarContent>
         <SidebarMenu>
-          {userNavItems.map((item) => {
+          {filteredNav.map((item) => {
             const isActive =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (

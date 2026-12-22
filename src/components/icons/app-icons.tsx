@@ -16,6 +16,14 @@ import {
   Sun,
   Moon,
   SidebarSimple,
+  HardDrives,
+  GlobeHemisphereWest,
+  Cube,
+  Key,
+  UsersThree,
+  ShieldCheck,
+  Stack,
+  ClipboardText,
 } from '@phosphor-icons/react';
 import type { ComponentProps } from 'react';
 
@@ -35,6 +43,14 @@ export const Icons = {
   sun: Sun,
   moon: Moon,
   sidebarSimple: SidebarSimple,
+  storage: HardDrives,
+  ipWhitelist: GlobeHemisphereWest,
+  kubernetes: Cube,
+  accessRequests: Key,
+  users: UsersThree,
+  roles: ShieldCheck,
+  environments: Stack,
+  audit: ClipboardText,
 } as const;
 
 export type IconName = keyof typeof Icons;

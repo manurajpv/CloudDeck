@@ -170,11 +170,19 @@ docker build -t next-elite .
 docker run --rm --env-file .env -p 6767:6767 next-elite
 ```
 
-Or using Docker Compose:
+Or using Docker Compose (app plus a small `postgres:16-alpine` database):
 
 ```bash
 docker compose up --build
 ```
+
+Postgres only (for `npm run dev` on the host):
+
+```bash
+npm run db:up
+```
+
+The database URL is `DATABASE_URL` (Compose overrides the host to `db`).
 
 ### Multi-Arch Deploy (ARM64 + AMD64)
 

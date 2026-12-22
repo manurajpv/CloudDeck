@@ -1,4 +1,37 @@
 services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-clouddeck}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-clouddeck}
+      POSTGRES_DB: ${POSTGRES_DB:-clouddeck}
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    command:
+      - postgres
+      - -c
+      - shared_buffers=32MB
+      - -c
+      - effective_cache_size=128MB
+      - -c
+      - max_connections=40
+      - -c
+      - work_mem=2MB
+    shm_size: 64mb
+    mem_limit: 256m
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -U ${POSTGRES_USER:-clouddeck} -d ${POSTGRES_DB:-clouddeck}',
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   app:
     build:
       context: .
@@ -8,6 +41,16 @@ services:
     env_file:
       - .env
     environment:
-      - NODE_ENV=production
-      - PORT=6767
+      NODE_ENV: production
+      PORT: 6767
+      DATABASE_URL: postgres://${POSTGRES_USER:-clouddeck}:${POSTGRES_PASSWORD:-clouddeck}@db:5432/${POSTGRES_DB:-clouddeck}
+      CREDENTIALS_DIR: /app/data/service-accounts
+    volumes:
+      - ./data/service-accounts:/app/data/service-accounts
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
+
+volumes:
+  postgres_data:

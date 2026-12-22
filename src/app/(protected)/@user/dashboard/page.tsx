@@ -1,18 +1,9 @@
-import { PageHeader, PageLayout } from '@/components/shared/page-header';
+import { DevOpsWorkspacePage } from '@/components/devops/workspace-page';
 import { requirePermission } from '@/features/auth/rbac/require';
-import { getTranslations } from 'next-intl/server';
 
 const UserDashboardPage = async () => {
-  const [, t] = await Promise.all([
-    requirePermission('dashboard.view:user'),
-    getTranslations('dashboard.user'),
-  ]);
-
-  return (
-    <PageLayout>
-      <PageHeader title={t('title')} subtitle={t('description')} />
-    </PageLayout>
-  );
+  await requirePermission('dashboard.view:user');
+  return <DevOpsWorkspacePage kind="overview" />;
 };
 
 export default UserDashboardPage;

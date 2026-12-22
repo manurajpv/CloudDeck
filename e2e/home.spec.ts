@@ -2,15 +2,15 @@ import { expect, test } from '@playwright/test';
 
 test('home page loads', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle(
-    /Next\.js|Production-Ready|Boilerplate|Elite/i,
-  );
+  await expect(page).toHaveTitle(/CloudDeck/i);
 });
 
 test('home page has source code link', async ({ page }) => {
   await page.goto('/');
-  const links = page.getByRole('link', { name: /source code|github/i });
-  await expect(links.first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'CloudDeck' })).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Open the dashboard' }),
+  ).toBeVisible();
 });
 
 test('health check returns ok', async ({ request }) => {
@@ -25,4 +25,37 @@ test('login page loads', async ({ page }) => {
   await expect(page).toHaveURL(/\/login/);
   await expect(page.locator('#email')).toBeVisible();
   await expect(page.locator('#password')).toBeVisible();
+});
+
+test('admin can open the operations and governance views', async ({ page }) => {
+  await page.goto('/login');
+  await page.locator('#email').fill('admin@test.com');
+  await page.locator('#password').fill('12345678');
+  await page.getByRole('button', { name: 'Login', exact: true }).click();
+
+  await expect(page).toHaveURL(/\/dashboard/);
+  await expect(
+    page.getByRole('heading', { name: 'Operations overview' }),
+  ).toBeVisible();
+  await page.getByRole('link', { name: 'Environments' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Environments', exact: true }),
+  ).toBeVisible();
+});
+
+test('operator can browse Kubernetes safely', async ({ page }) => {
+  await page.goto('/login');
+  await page.locator('#email').fill('user@test.com');
+  await page.locator('#password').fill('12345678');
+  await page.getByRole('button', { name: 'Login', exact: true }).click();
+
+  await expect(page).toHaveURL(/\/dashboard/);
+  await page.getByRole('link', { name: 'Kubernetes' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Kubernetes', exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText(/no Kubernetes exec connection/i)).toHaveCount(0);
+  await expect(
+    page.getByRole('button', { name: 'Open simulated terminal' }),
+  ).toBeVisible();
 });

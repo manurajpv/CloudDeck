@@ -3,6 +3,21 @@ import { describe, expect, it } from 'vitest';
 import { loginSchema } from './login';
 
 describe('loginSchema', () => {
+  it('accepts the documented demo accounts', () => {
+    expect(
+      loginSchema.safeParse({
+        email: 'admin@test.com',
+        password: '12345678',
+      }).success,
+    ).toBe(true);
+    expect(
+      loginSchema.safeParse({
+        email: 'user@test.com',
+        password: '12345678',
+      }).success,
+    ).toBe(true);
+  });
+
   it('accepts a valid email and password', () => {
     const result = loginSchema.safeParse({
       email: 'test@example.com',

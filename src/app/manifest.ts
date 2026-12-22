@@ -25,8 +25,8 @@ export default function manifest(): MetadataRoute.Manifest {
       },
       {
         src: siteConfig.images.og,
-        sizes: '1200x630',
-        type: 'image/webp',
+        sizes: '512x512',
+        type: 'image/png',
         purpose: 'any',
       },
       {

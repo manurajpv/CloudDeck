@@ -104,6 +104,16 @@ describe('defaultAuthUrl logic', () => {
   });
 });
 
+describe('project environment defaults', () => {
+  it('maps app env to demo mode', async () => {
+    const { resolveAppEnvironment, resolveDemoModeFlag } =
+      await import('@/libs/env');
+    expect(resolveAppEnvironment('staging')).toBe('staging');
+    expect(resolveDemoModeFlag('production')).toBe('false');
+    expect(resolveDemoModeFlag('demo', undefined)).toBe('true');
+  });
+});
+
 describe('BETTER_AUTH_SECRET default', () => {
   const PLACEHOLDER = 'PLEASE_SET_BETTER_AUTH_SECRET_32_CHARS_MIN';
 

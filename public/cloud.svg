@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="CloudDeck">
+  <circle cx="256" cy="256" r="256" fill="#00AB94"/>
+  <path
+    fill="#FFFFFF"
+    d="M338 214c-12.4 0-24 3.5-33.9 9.5C293.8 196.8 268.2 182 238 182c-42.5 0-77.6 31.5-83.5 72.4C133.1 259.4 118 279.9 118 304c0 37.6 30.4 68 68 68h204c33.1 0 60-26.9 60-60 0-31.5-24.3-57.3-55.2-59.7C390.5 232.2 366.4 214 338 214z"
+  />
+  <path
+    fill="none"
+    stroke="#00AB94"
+    stroke-width="18"
+    stroke-linecap="round"
+    d="M208 252c16-20 40-28 68-20"
+  />
+</svg>

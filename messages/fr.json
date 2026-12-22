@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Next Elite",
+    "appName": "CloudDeck",
     "selectLanguage": "Choisir la langue",
     "loading": "Chargement...",
     "error": "Erreur",
@@ -29,16 +29,29 @@
     "system": "Système"
   },
   "navigation": {
-    "home": "Accueil",
-    "services": "Services",
-    "contact": "Contact",
     "language": "Langue",
     "dashboard": "Tableau de bord",
+    "storage": "Storage",
+    "kubernetes": "Kubernetes",
+    "accessRequests": "Access Requests",
+    "users": "Users",
+    "roles": "Roles",
+    "environments": "Environments",
+    "audit": "Audit",
     "profile": "Profil",
     "settings": "Paramètres",
     "logout": "Déconnexion",
     "login": "Connexion",
-    "uiComponents": "Composants UI"
+    "ipWhitelist": "Liste blanche IP"
+  },
+  "devops": {
+    "environment": "Environment",
+    "project": "Project",
+    "resource": "Resource",
+    "status": "Status",
+    "qa": "QA",
+    "staging": "Staging",
+    "production": "Production"
   },
   "auth": {
     "login": {
@@ -76,20 +89,6 @@
       "email": "E-mail",
       "submit": "Envoyer le lien de réinitialisation",
       "submitted": "Si un compte existe pour cet e-mail, vous recevrez bientôt un lien de réinitialisation."
-    }
-  },
-  "home": {
-    "features": {
-      "typeSafe": "Moteur multilingue sécurisé par types",
-      "localStorage": "Rétention de la langue à travers les sessions utilisateur",
-      "rtl": "Support RTL natif pour l'arabe",
-      "rbac": "Contrôle d'accès basé sur les rôles avancé",
-      "seo": "SEO programmatique et métadonnées dynamiques",
-      "production": "Architecture SaaS optimisée pour la production",
-      "stack": "Next.js 16, React 19, TypeScript et Tailwind v4",
-      "ui-experience": "Composants shadcn/ui entièrement personnalisables et thématiques",
-      "testing": "Vitest + Playwright avec renderWithProviders",
-      "tooling": "Oxlint + Oxfmt avec hooks pre-commit Lefthook"
     }
   },
   "dashboard": {
@@ -136,31 +135,10 @@
     "language": "Langue",
     "tools": "Outils"
   },
-  "uiComponents": {
-    "title": "Composants UI",
-    "description": "Parcourez plus de 50 primitives shadcn/ui et composants personnalisés avec variantes, tailles et états interactifs.",
-    "onThisPage": "Sur cette page",
-    "sections": {
-      "actions": "Actions",
-      "actionsDesc": "Boutons, bascules et actions groupées.",
-      "forms": "Formulaires",
-      "formsDesc": "Champs, sélecteurs et aides de formulaire.",
-      "feedback": "Retour",
-      "feedbackDesc": "Alertes, badges, progression et états de chargement.",
-      "dataDisplay": "Affichage des données",
-      "dataDisplayDesc": "Cartes, tableaux, avatars et éléments visuels.",
-      "navigation": "Navigation",
-      "navigationDesc": "Fil d'Ariane, onglets et menus.",
-      "overlays": "Superpositions",
-      "overlaysDesc": "Dialogues, panneaux, popovers et menus.",
-      "layout": "Mise en page",
-      "layoutDesc": "Accordéon, carrousel, calendrier et repliable."
-    }
-  },
   "errors": {
-    "404": "Page non trouvée",
     "401": "Non autorisé",
     "403": "Interdit",
+    "404": "Page non trouvée",
     "500": "Erreur interne du serveur",
     "generic": "Une erreur est survenue. Veuillez réessayer.",
     "unauthorizedDescription": "Vous n'avez pas la permission d'accéder à cette page.",

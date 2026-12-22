@@ -25,10 +25,9 @@ export async function signInWithDemoFallback(
         password: demo.password,
         name: demo.label,
       });
-    } catch (error) {
-      void error;
+    } catch {
+      // Account may already exist in the Better Auth store.
     }
-
     await signIn(email, password);
     return;
   }

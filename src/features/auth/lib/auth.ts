@@ -1,5 +1,6 @@
 import { env } from '@/libs/env';
 import { betterAuth } from 'better-auth';
+import { Pool } from 'pg';
 
 if (
   process.env.NODE_ENV === 'production' &&
@@ -35,6 +36,10 @@ const socialProviders =
       }
     : undefined;
 
+const database = env.DATABASE_URL
+  ? new Pool({ connectionString: env.DATABASE_URL })
+  : undefined;
+
 export const auth = betterAuth({
   baseURL: {
     allowedHosts: allowlistedHosts,
@@ -42,6 +47,17 @@ export const auth = betterAuth({
     fallback: env.BETTER_AUTH_URL,
   },
   secret: env.BETTER_AUTH_SECRET,
+  database,
+  user: {
+    additionalFields: {
+      role: {
+        type: 'string',
+        required: true,
+        defaultValue: 'user',
+        input: false,
+      },
+    },
+  },
   emailAndPassword: {
     enabled: true,
   },

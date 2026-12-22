@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "label": "Admin",
+      "email": "admin@example.com",
+      "password": "change-me",
+      "role": "admin"
+    },
+    {
+      "label": "User",
+      "email": "user@example.com",
+      "password": "change-me",
+      "role": "user"
+    }
+  ]
+}

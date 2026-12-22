@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Next Elite",
+    "appName": "CloudDeck",
     "selectLanguage": "ভাষা নির্বাচন করুন",
     "loading": "লোড হচ্ছে...",
     "error": "ত্রুটি",
@@ -29,16 +29,29 @@
     "system": "সিস্টেম"
   },
   "navigation": {
-    "home": "হোম",
-    "services": "সেবা",
-    "contact": "যোগাযোগ",
     "language": "ভাষা",
     "dashboard": "ড্যাশবোর্ড",
+    "storage": "Storage",
+    "kubernetes": "Kubernetes",
+    "accessRequests": "Access Requests",
+    "users": "Users",
+    "roles": "Roles",
+    "environments": "Environments",
+    "audit": "Audit",
     "profile": "প্রোফাইল",
     "settings": "সেটিংস",
     "logout": "লগআউট",
     "login": "লগইন",
-    "uiComponents": "UI কম্পোনেন্ট"
+    "ipWhitelist": "IP হোয়াইটলিস্ট"
+  },
+  "devops": {
+    "environment": "Environment",
+    "project": "Project",
+    "resource": "Resource",
+    "status": "Status",
+    "qa": "QA",
+    "staging": "Staging",
+    "production": "Production"
   },
   "auth": {
     "login": {
@@ -98,20 +111,6 @@
       "userId": "ব্যবহারকারী ID"
     }
   },
-  "home": {
-    "features": {
-      "typeSafe": "টাইপ-সেফ মাল্টি-ল্যাঙ্গুয়েজ ইঞ্জিন",
-      "localStorage": "ইউজার সেশনে ল্যাঙ্গুয়েজ রিটেনশন",
-      "rtl": "আরবির জন্য নেটিভ RTL সাপোর্ট",
-      "rbac": "অ্যাডভান্সড রোল-বেসড অ্যাক্সেস কন্ট্রোল (RBAC)",
-      "seo": "প্রোগ্রাম্যাটিক SEO এবং ডায়নামিক মেটাডেটা",
-      "production": "প্রোডাকশন-অপ্টিমাইজড SaaS আর্কিটেকচার",
-      "stack": "Next.js 16, React 19, TypeScript এবং Tailwind v4",
-      "ui-experience": "সম্পূর্ণ কাস্টমাইজেবল থিমেবল shadcn/ui কম্পোনেন্টস",
-      "testing": "Vitest + Playwright এবং renderWithProviders হেল্পার",
-      "tooling": "Oxlint + Oxfmt এবং Lefthook pre-commit হুক"
-    }
-  },
   "profile": {
     "title": "প্রোফাইল",
     "description": "আপনার ব্যক্তিগত অ্যাকাউন্ট তথ্য দেখুন এবং আপডেট করুন।",
@@ -136,31 +135,10 @@
     "language": "ভাষা",
     "tools": "টুলস"
   },
-  "uiComponents": {
-    "title": "UI কম্পোনেন্ট",
-    "description": "৫০+ shadcn/ui প্রিমিটিভ ও কাস্টম কম্পোনেন্ট ভেরিয়েন্ট, সাইজ এবং ইন্টারঅ্যাক্টিভ স্টেট সহ দেখুন।",
-    "onThisPage": "এই পৃষ্ঠায়",
-    "sections": {
-      "actions": "অ্যাকশন",
-      "actionsDesc": "বাটন, টগল এবং গ্রুপড অ্যাকশন।",
-      "forms": "ফর্ম",
-      "formsDesc": "ইনপুট, সিলেক্ট এবং ফর্ম হেল্পার।",
-      "feedback": "ফিডব্যাক",
-      "feedbackDesc": "অ্যালার্ট, ব্যাজ, প্রোগ্রেস এবং লোডিং স্টেট।",
-      "dataDisplay": "ডেটা ডিসপ্লে",
-      "dataDisplayDesc": "কার্ড, টেবিল, অ্যাভাটার এবং ভিজ্যুয়াল এলিমেন্ট।",
-      "navigation": "নেভিগেশন",
-      "navigationDesc": "ব্রেডক্রাম্ব, ট্যাব এবং মেনু।",
-      "overlays": "ওভারলে",
-      "overlaysDesc": "ডায়ালগ, শীট, পপওভার এবং মেনু।",
-      "layout": "লেআউট",
-      "layoutDesc": "অ্যাকর্ডিয়ন, ক্যারোসেল, ক্যালেন্ডার এবং কল্যাপসিবল।"
-    }
-  },
   "errors": {
-    "404": "পৃষ্ঠা পাওয়া যায়নি",
     "401": "অননুমোদিত",
     "403": "নিষিদ্ধ",
+    "404": "পৃষ্ঠা পাওয়া যায়নি",
     "500": "অভ্যন্তরীণ সার্ভার ত্রুটি",
     "generic": "কিছু ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
     "unauthorizedDescription": "এই পৃষ্ঠায় প্রবেশের অনুমতি আপনার নেই।",

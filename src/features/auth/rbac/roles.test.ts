@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/libs/env', () => ({
   env: {
+    NEXT_PUBLIC_APP_ENV: 'demo',
     NEXT_PUBLIC_DEMO_MODE: true,
     NEXT_PUBLIC_GOOGLE_AUTH_ENABLED: false,
   },
@@ -11,14 +12,20 @@ import { getPermissionsForRole, getRoleFromEmail } from './roles';
 
 describe('roles', () => {
   describe('getPermissionsForRole', () => {
-    it('returns both user and admin permissions for admin role', () => {
+    it('returns dashboard and DevOps permissions for admin role', () => {
       const perms = getPermissionsForRole('admin');
-      expect(perms).toEqual(['dashboard.view:user', 'dashboard.view:admin']);
+      expect(perms).toContain('dashboard.view:user');
+      expect(perms).toContain('dashboard.view:admin');
+      expect(perms).toContain('admin.environment.manage');
+      expect(perms).toContain('k8s.pod.exec');
     });
 
-    it('returns only user permissions for user role', () => {
+    it('does not grant resource capabilities until a role is assigned', () => {
       const perms = getPermissionsForRole('user');
-      expect(perms).toEqual(['dashboard.view:user']);
+      expect(perms).toContain('dashboard.view:user');
+      expect(perms).not.toContain('storage.bucket.list');
+      expect(perms).not.toContain('k8s.pod.exec');
+      expect(perms).not.toContain('admin.user.manage');
     });
 
     it('returns a new array each call (immutability)', () => {

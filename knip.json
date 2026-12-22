@@ -11,7 +11,9 @@
     "src/features/auth/schemas/*.ts",
     "src/features/i18n/*.ts",
     "src/features/site/config.ts",
-    "src/components/auth/auth-animation.tsx"
+    "src/components/auth/auth-animation.tsx",
+    "scripts/**/*.mjs",
+    "drizzle.config.ts"
   ],
   "project": [
     "src/**/*.{js,jsx,ts,tsx}",

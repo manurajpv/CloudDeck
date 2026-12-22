@@ -20,6 +20,15 @@ yarn-error.log*
 .env*
 !.env.example
 
+# Encrypted GCP service account keys (never commit)
+/data/service-accounts/
+
+# Local credential seeders (never commit)
+/seed/*.seeder.json
+/seed/*.seeder.sql
+!/seed/*.seeder.example.json
+!/seed/*.seeder.example.sql
+
 # vercel
 .vercel
 

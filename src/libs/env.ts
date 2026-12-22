@@ -24,6 +24,26 @@ const defaultAuthUrl = () => {
 
 const PLACEHOLDER_AUTH_SECRET = 'PLEASE_SET_BETTER_AUTH_SECRET_32_CHARS_MIN';
 
+export const APP_ENVIRONMENTS = ['demo', 'staging', 'production'] as const;
+export type AppEnvironment = (typeof APP_ENVIRONMENTS)[number];
+
+export function resolveAppEnvironment(
+  value = process.env.NEXT_PUBLIC_APP_ENV,
+): AppEnvironment {
+  if (value === 'staging' || value === 'production' || value === 'demo') {
+    return value;
+  }
+  return 'demo';
+}
+
+export function resolveDemoModeFlag(
+  appEnv = resolveAppEnvironment(),
+  demoMode = process.env.NEXT_PUBLIC_DEMO_MODE,
+): 'true' | 'false' {
+  if (appEnv === 'staging' || appEnv === 'production') return 'false';
+  return demoMode === 'false' ? 'false' : 'true';
+}
+
 export const env = createEnv({
   server: {
     BETTER_AUTH_URL: z
@@ -40,17 +60,27 @@ export const env = createEnv({
     GOOGLE_CLIENT_SECRET: z.string().optional(),
     AUTH_ADMIN_EMAILS: csvEmails,
     SENTRY_DSN: z.string().url().optional(),
+    GCP_SERVICE_ACCOUNT_JSON: z.string().optional(),
+    DATABASE_URL: z.string().url().optional(),
   },
   client: {
     NEXT_PUBLIC_APP_URL: z.string().url().optional(),
     NEXT_PUBLIC_GOOGLE_AUTH_ENABLED: booleanFromString,
-    NEXT_PUBLIC_DEMO_MODE: booleanFromString,
+    NEXT_PUBLIC_APP_ENV: z
+      .enum(APP_ENVIRONMENTS)
+      .default('demo')
+      .transform((value) => resolveAppEnvironment(value)),
+    NEXT_PUBLIC_DEMO_MODE: z
+      .enum(['true', 'false'])
+      .default('true')
+      .transform((value) => value === 'true'),
   },
   experimental__runtimeEnv: {
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
     NEXT_PUBLIC_GOOGLE_AUTH_ENABLED:
       process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED,
-    NEXT_PUBLIC_DEMO_MODE: process.env.NEXT_PUBLIC_DEMO_MODE,
+    NEXT_PUBLIC_APP_ENV: resolveAppEnvironment(),
+    NEXT_PUBLIC_DEMO_MODE: resolveDemoModeFlag(),
   },
   skipValidation:
     !!process.env.SKIP_ENV_VALIDATION ||
