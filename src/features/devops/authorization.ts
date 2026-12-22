@@ -24,7 +24,9 @@ function labelsMatch(
   actual: Record<string, string> | undefined,
 ): boolean {
   if (!required) return true;
-  if (!actual) return false;
+  // Environment-level checks omit resource labels. Enforce labels only when a
+  // concrete resource is being authorized.
+  if (actual === undefined) return true;
   return Object.entries(required).every(
     ([key, value]) => actual[key] === value,
   );

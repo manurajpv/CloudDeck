@@ -44,7 +44,7 @@ export function resolveDemoModeFlag(
   return demoMode === 'false' ? 'false' : 'true';
 }
 
-export const env = createEnv({
+const parsedEnv = createEnv({
   server: {
     BETTER_AUTH_URL: z
       .string()
@@ -86,4 +86,58 @@ export const env = createEnv({
     !!process.env.SKIP_ENV_VALIDATION ||
     process.env.npm_lifecycle_event === 'lint',
   emptyStringAsUndefined: true,
+});
+
+function asBoolean(value: unknown): boolean {
+  return value === true || value === 'true';
+}
+
+function asEmails(value: unknown): string[] {
+  if (Array.isArray(value)) {
+    return value
+      .map((entry) => String(entry).trim().toLowerCase())
+      .filter(Boolean);
+  }
+  if (typeof value === 'string') {
+    return value
+      .split(',')
+      .map((entry) => entry.trim().toLowerCase())
+      .filter(Boolean);
+  }
+  return [];
+}
+
+// skipValidation returns raw process.env strings. Coerce the values the app
+// treats as booleans or lists so SSR and the browser agree.
+export const env = new Proxy(parsedEnv, {
+  get(target, prop, receiver) {
+    const value = Reflect.get(target, prop, receiver);
+    if (prop === 'NEXT_PUBLIC_GOOGLE_AUTH_ENABLED') {
+      return asBoolean(value);
+    }
+    if (prop === 'NEXT_PUBLIC_DEMO_MODE') {
+      return resolveDemoModeFlag() === 'true';
+    }
+    if (prop === 'NEXT_PUBLIC_APP_ENV') {
+      return resolveAppEnvironment(
+        typeof value === 'string' ? value : undefined,
+      );
+    }
+    if (prop === 'AUTH_ADMIN_EMAILS') {
+      return asEmails(value);
+    }
+    if (
+      prop === 'BETTER_AUTH_URL' &&
+      (typeof value !== 'string' || value.length === 0)
+    ) {
+      return defaultAuthUrl();
+    }
+    if (
+      prop === 'BETTER_AUTH_SECRET' &&
+      (typeof value !== 'string' || value.length < 32)
+    ) {
+      return PLACEHOLDER_AUTH_SECRET;
+    }
+    return value;
+  },
 });

@@ -1,4 +1,17 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+async function login(page: Page, email: string, password: string) {
+  await page.goto('/login');
+  const accountButton = page.getByRole('button', {
+    name: new RegExp(email.replace('.', '\\.')),
+  });
+  await expect(accountButton).toBeVisible();
+  await accountButton.click();
+  await expect(page.locator('#email')).toHaveValue(email);
+  await expect(page.locator('#password')).toHaveValue(password);
+  await page.getByRole('button', { name: 'Login', exact: true }).click();
+  await expect(page).toHaveURL(/\/dashboard/);
+}
 
 test('home page loads', async ({ page }) => {
   await page.goto('/');
@@ -28,12 +41,7 @@ test('login page loads', async ({ page }) => {
 });
 
 test('admin can open the operations and governance views', async ({ page }) => {
-  await page.goto('/login');
-  await page.locator('#email').fill('admin@test.com');
-  await page.locator('#password').fill('12345678');
-  await page.getByRole('button', { name: 'Login', exact: true }).click();
-
-  await expect(page).toHaveURL(/\/dashboard/);
+  await login(page, 'admin@test.com', '12345678');
   await expect(
     page.getByRole('heading', { name: 'Operations overview' }),
   ).toBeVisible();
@@ -44,12 +52,7 @@ test('admin can open the operations and governance views', async ({ page }) => {
 });
 
 test('operator can browse Kubernetes safely', async ({ page }) => {
-  await page.goto('/login');
-  await page.locator('#email').fill('user@test.com');
-  await page.locator('#password').fill('12345678');
-  await page.getByRole('button', { name: 'Login', exact: true }).click();
-
-  await expect(page).toHaveURL(/\/dashboard/);
+  await login(page, 'user@test.com', '12345678');
   await page.getByRole('link', { name: 'Kubernetes' }).click();
   await expect(
     page.getByRole('heading', { name: 'Kubernetes', exact: true }),

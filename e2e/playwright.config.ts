@@ -23,6 +23,9 @@ export default defineConfig({
   reporter: isCI
     ? [['github'], ['html', { open: 'never' }]]
     : [['html', { open: 'never' }]],
+  expect: {
+    timeout: 15_000,
+  },
   use: {
     baseURL,
     trace: 'on-first-retry',

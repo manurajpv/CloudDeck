@@ -59,6 +59,17 @@ describe('authorize', () => {
     },
   );
 
+  it('allows environment-level Kubernetes access without pod labels', () => {
+    const state = createSeedState();
+
+    expect(
+      authorize(state, 'user-operator', 'k8s.workload.view', {
+        environmentId: 'env-qa',
+        projectId: 'acme-platform-qa',
+      }),
+    ).toMatchObject({ allowed: true });
+  });
+
   it('requires a current matching approval for privileged Production access', () => {
     const state = createSeedState();
     const resource: AuthorizationResource = {

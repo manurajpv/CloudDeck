@@ -16,6 +16,10 @@ jobs:
       SKIP_ENV_VALIDATION: 'true'
       BETTER_AUTH_SECRET: 'thisIsATestOnlySecretKeyOfAtLeast32Chars'
       BETTER_AUTH_URL: 'http://127.0.0.1:6767'
+      NEXT_PUBLIC_APP_URL: 'http://127.0.0.1:6767'
+      NEXT_PUBLIC_APP_ENV: 'demo'
+      NEXT_PUBLIC_DEMO_MODE: 'true'
+      NEXT_PUBLIC_GOOGLE_AUTH_ENABLED: 'false'
 
     steps:
       - uses: actions/checkout@v7
